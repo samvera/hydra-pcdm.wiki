@@ -4,8 +4,4 @@ Whiteboard pictures will go here
 
 [[images/image2.jpg]] 
 
-
-
-
-
 .

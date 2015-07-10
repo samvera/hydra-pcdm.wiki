@@ -9,7 +9,8 @@ aggregates :members, predicate: RDFVocabularies::PCDMTerms.hasMember,
            class_name: "ActiveFedora::Base"
 
 filters_association :members, as: :child_objects, condition: :pcdm_object?
-filters_association :members, as: :child_collections, condition: :pcdm_collection?
+filters_association :members, as: :child_collections,
+                    condition: :pcdm_collection?
 ```
 
 The magic of filters and validations...

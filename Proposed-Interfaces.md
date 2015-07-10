@@ -1,45 +1,45 @@
 > Note: These are theoretical, and a distinct difference from the current Service Object approach.
 
-## Object Interface
+## Collection Interface
 
 ```ruby
+parent = Hydra::PCDM::Collection.new
 obj = Hydra::PCDM::Object.new
-member = Hydra::PCDM::Object.new
-member.pcdm_object? # => true
-member.pcdm_collection? # => false
-obj.members = [member]
-obj.members # => [member]
-obj.child_objects # => [member]
-obj.child_collections # => []
+obj.pcdm_object? # => true
+obj.pcdm_collection? # => false
+parent.members = [obj]
+parent.members # => [obj]
+parent.child_objects # => [obj]
+parent.child_collections # => []
 
 collection = Hydra::PCDM::Collection.new
 collection.pcdm_object? # => false
 collection.pcdm_collection? # => true
-obj.members += [collection]
-obj.members # => [member, collection]
-obj.child_objects # => [member]
-obj.child_collections # => [collection]
+parent.members += [collection]
+parent.members # => [obj, collection]
+parent.child_objects # => [obj]
+parent.child_collections # => [collection]
 
-obj.child_collections = []
-obj.members # => [member]
-obj.child_collections # => []
-obj.child_objects # => [member]
+parent.child_collections = []
+parent.members # => [obj]
+parent.child_collections # => []
+parent.child_objects # => [obj]
 
-obj.child_collections = [member] # => ActiveFedora::AssociationTypeMismatch (can't assign an object to collections setter)
-obj.child_objects = [collection] # => ActiveFedora::AssociationTypeMismatch (can't assign a collAection to objects setter)
+parent.child_collections = [obj] # => ActiveFedora::AssociationTypeMismatch (can't assign an object to collections setter)
+parent.child_objects = [collection] # => ActiveFedora::AssociationTypeMismatch (can't assign a collAection to objects setter)
 
-member.members = [obj] # => ActiveFedora::AssociationTypeMismatch (can't assign an ancestor)
-member.child_objects = [obj] # => can't assign ancestor
-member.child_collections = [obj] # => can't assign ancestor
+obj.members = [parent] # => ActiveFedora::AssociationTypeMismatch (can't assign an ancestor)
+obj.child_objects = [parent] # => can't assign ancestor
+obj.child_collections = [parent] # => can't assign ancestor
 
 # Remove item from list
-obj.child_collections.delete(member)
-obj.members # => [member]
+parent.child_collections.delete(obj)
+parent.members # => [obj]
 
-obj.child_objects.delete(member)
-obj.members # => []
+parent.child_objects.delete(obj)
+parent.members # => []
 
-obj.members = [member]
-obj.members.delete(member)
-obj.members # => []
+parent.members = [obj]
+parent.members.delete(obj)
+parent.members # => []
 ```

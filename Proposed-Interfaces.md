@@ -17,8 +17,11 @@ collection.pcdm_object? # => false
 collection.pcdm_collection? # => true
 parent.members += [collection]
 parent.members # => [obj, collection]
+parent.member_ids # => [obj.id, collection.id]
 parent.child_objects # => [obj]
+parent.child_objects_ids # => [obj.id]
 parent.child_collections # => [collection]
+parent.child_collections_ids # => [collection.id]
 
 parent.child_collections = []
 parent.members # => [obj]

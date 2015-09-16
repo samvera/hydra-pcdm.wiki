@@ -1,6 +1,3 @@
-> Note: These are theoretical, and a distinct difference from the current Service Object approach.
-
-**Reference:** https://github.com/projecthydra-labs/hydra-pcdm/pull/126/files
 
 ### Defining an aggregation with multiple filters...
 

@@ -15,7 +15,7 @@ Hydra builds on and extends the features provided by Blacklight, the hydra gener
 Open up `Gemfile` in your editor.   We're going to add the following lines after the `source` line:
 
 ```ruby
-gem 'hydra', github: 'elrayle/hydra', branch: 'pcdm_demo'
+gem 'hydra', github: 'projecthydra/hydra', branch: 'pcdm'
 ```
 
 This includes the hydra-gem in our application.  Bundler will then ensure that the hydra-head, blacklight, active-fedora and other gems required by hydra get included (required) correctly.

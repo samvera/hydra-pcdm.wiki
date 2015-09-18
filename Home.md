@@ -1,8 +1,6 @@
-Welcome to the hydra-pcdm wiki!
+## Welcome to the Hydra-PCDM wiki!
 
-[[Dive into Hydra PCDM]]
-
-[[Aggregations API Documentation]]
+Go to [Hydra-Works wiki]((https://github.com/projecthydra-labs/hydra-works/wiki) for tutorials and reference documents.
 
 [[Design Session at LDCX]]
 
